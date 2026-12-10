@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.7 - 2026-12-10
+
+### Fixes
+- Status pill: placed again whenever the card's width changes, even by a fraction of a pixel. The width was rounded, so a card crossing a CSS breakpoint by a quarter of a pixel kept the old placement, the title cut beside the label.
+- Status pill: a title cut by less than a pixel is now seen — the room the title and the pill need is compared with the header's to 0.05 px, not half a pixel.
+
 ## 1.1.6 - 2026-11-27
 
 ### Fixes
