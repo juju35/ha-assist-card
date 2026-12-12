@@ -53,8 +53,8 @@ export const BASE_STYLE = `
   .hbtn, .ibtn, .chip { all: unset; box-sizing: border-box; cursor: pointer; color: var(--secondary-text-color);
           transition: background-color .2s ease, color .2s ease, border-color .2s ease, opacity .2s ease; }
   .hbtn { flex: none; width: 24px; height: 24px; margin: -2px -4px 0 0; border-radius: 50%; display: grid; place-items: center;
-          background: color-mix(in srgb, var(--ac-idle) 10%, transparent); border: 1px solid color-mix(in srgb, var(--ac-idle) 28%, transparent); }
-  .hbtn:hover { background: color-mix(in srgb, var(--ac-idle) 18%, transparent); color: var(--primary-text-color); }
+          background: transparent; border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent); }
+  .hbtn:hover { background: color-mix(in srgb, var(--ac-accent) 8%, transparent); border-color: color-mix(in srgb, var(--ac-accent) 40%, transparent); color: var(--primary-text-color); }
   .hbtn + .hbtn { margin-left: -4px; }
   .hbtn .icon { width: 14px; height: 14px; }
   /* The main button of the input bar: a round outline ring in the accent color (the microphone, or send once there is text). */
@@ -78,13 +78,15 @@ export const BASE_STYLE = `
   .text::placeholder { color: var(--secondary-text-color); opacity: 1; }
   .text:focus { border-color: color-mix(in srgb, var(--ac-accent) 70%, transparent); }
   .text[disabled] { opacity: .6; }
-  /* Suggestion chips: outline pills on one line, scrolled sideways when they do not fit. */
+  /* Suggestion chips: neutral outline pills on one line (ha-* charter: the accent is for the main action, the
+     microphone / send ring), scrolled sideways when they do not fit. */
   .chips { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; max-width: 100%; box-sizing: border-box;
            -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
   .chips::-webkit-scrollbar { display: none; }
-  .chip { flex: none; padding: 5px 12px; border-radius: 16px; font-size: 12px; line-height: 1.3; max-width: 85%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-          border: 1px solid color-mix(in srgb, var(--ac-accent) 45%, transparent); color: color-mix(in srgb, var(--ac-accent) 55%, var(--primary-text-color)); }
-  .chip:hover { border-color: var(--ac-accent); background: color-mix(in srgb, var(--ac-accent) 8%, transparent); }
+  .chip { flex: none; padding: 5px 12px; border-radius: 18px; font-size: 13px; font-weight: 500; line-height: 16px; max-width: 85%; overflow: hidden; text-overflow: ellipsis;
+          white-space: nowrap; background: transparent; border: 1px solid color-mix(in srgb, var(--primary-text-color, #212121) 18%, transparent);
+          color: var(--primary-text-color); }
+  .chip:hover { border-color: color-mix(in srgb, var(--ac-accent) 40%, transparent); background: color-mix(in srgb, var(--ac-accent) 8%, transparent); }
   .bubble { padding: 8px 12px; border-radius: 16px; font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; max-width: 85%; box-sizing: border-box; }
   .user .bubble { white-space: pre-wrap; border-bottom-right-radius: 5px; color: var(--primary-text-color);
                   background: color-mix(in srgb, var(--ac-accent) 16%, transparent); border: 1px solid color-mix(in srgb, var(--ac-accent) 26%, transparent); }

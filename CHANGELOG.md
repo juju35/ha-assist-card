@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.8 - 2026-12-10
+
+### Fixes
+- Translations: a card built before its language file had loaded, and not yet on the page (the masonry view adds its cards one by one, a cached view keeps them detached, the iOS app's cold start), stayed in English. Every card given a config is now redrawn once the file is in, attached or not. A file that fails to load is fetched again after 1, 2, 4, 8 then 16 s, and the language picked in Home Assistant is fetched at once along with the page's.
+- Buttons follow the ha-* charter: the suggestion chips are neutral outlines (the accent is kept for the microphone / send ring, the main action), 18 px radius, 13 px medium text; the header buttons of a card without illustration are outlined on a see-through face instead of a grey fill; hover with a light accent face and outline.
+
 ## 1.1.7 - 2026-12-10
 
 ### Fixes
