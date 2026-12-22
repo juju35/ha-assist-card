@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 - 2026-12-22
+
+### Features
+- The illustrated header is redrawn as a music corner: the speaker on its sideboard between a guitar and a plant. Its ring and glow take the color of the status.
+- Sound comes in while it listens, dots run while it thinks, a speech bubble and sound arcs while it speaks, a sign on an error. Every animation is kept.
+- The picture fades in right of the text, whatever the length of the title and the width of the card.
+
 ## 1.1.8 - 2026-12-10
 
 ### Fixes

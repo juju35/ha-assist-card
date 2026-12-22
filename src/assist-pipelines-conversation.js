@@ -163,110 +163,43 @@ export const isNight = (hass, config) => {
   return !!hass?.themes?.darkMode;
 };
 
-// Three sound arcs beside the speaker: on its left (side -1) or its right (side 1).
-export const waves = (side) =>
-  [0, 1, 2]
-    .map((i) => {
-      const x = 170 + side * (13 + i * 5.5);
-      const h = 6 + i * 3.2;
-      return `<path class="as-wave w${i} ${side < 0 ? "l" : "r"}" d="M${x} ${46 - h}Q${x + side * (2.6 + i)} 46 ${x} ${46 + h}"/>`;
-    })
-    .join("");
-
-// The picture. `uid` keeps the ids of each card's gradients apart on a page with several cards.
-export const assistScene = (uid, state) => {
-  const bubble = {
-    listening: `<g class="as-bars">${[0, 1, 2, 3, 4].map((i) => `<rect class="b${i}" x="${125.5 + i * 5}" y="12" width="2.4" height="10" rx="1.2"/>`).join("")}</g>`,
-    thinking: `<g class="as-dots"><circle class="d1" cx="129" cy="17" r="2"/><circle class="d2" cx="137" cy="17" r="2"/><circle class="d3" cx="145" cy="17" r="2"/></g>`,
-    speaking: `<g class="as-lines"><rect class="l1" x="124" y="12.5" width="26" height="2.2" rx="1.1"/><rect class="l2" x="124" y="18.3" width="18" height="2.2" rx="1.1"/></g>`,
-    error: `<g class="as-bang"><rect x="135.8" y="10.5" width="2.4" height="8" rx="1.2"/><circle cx="137" cy="22" r="1.4"/></g>`,
-  }[state];
-  const sound = state === "listening" ? `<g class="as-in">${waves(-1)}</g>` : state === "speaking" ? `<g class="as-out">${waves(-1)}${waves(1)}</g>` : "";
-  return `<div class="as-ground" aria-hidden="true"></div><svg class="as-scene ${state}" viewBox="0 0 200 80" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
-    <defs>
-      <radialGradient id="as-glow-${uid}"><stop offset="0" stop-color="var(--as-ring)" stop-opacity=".55"/><stop offset="1" stop-color="var(--as-ring)" stop-opacity="0"/></radialGradient>
-      <clipPath id="as-win-${uid}"><rect x="12" y="10" width="30" height="30" rx="1.5"/></clipPath>
-    </defs>
-    <g class="as-window">
-      <rect class="as-pane" x="12" y="10" width="30" height="30" rx="1.5"/>
-      <g clip-path="url(#as-win-${uid})">
-        <path class="as-cloud" d="M17 25a3 3 0 0 1 4.6-2.6 3.8 3.8 0 0 1 7.2 1 2.3 2.3 0 0 1 .4 4.6H18.6A2.3 2.3 0 0 1 17 25Z"/>
-        <path class="as-moon" d="M33 15.5a4.2 4.2 0 1 0 3.7 6.3 3.4 3.4 0 1 1-3.7-6.3Z"/>
-        <circle class="as-star" cx="19" cy="16" r=".7"/><circle class="as-star" cx="25" cy="31" r=".6"/><circle class="as-star" cx="38" cy="33" r=".5"/>
-      </g>
-      <rect class="as-frame" x="12" y="10" width="30" height="30" rx="1.5"/><path class="as-frame" d="M27 10V40M12 25H42"/>
-      <rect class="as-sill" x="9.5" y="40" width="35" height="2.4" rx="1"/>
-    </g>
-    <g class="as-sofa">
-      <rect class="as-sofa-back" x="58" y="47" width="68" height="15" rx="5"/>
-      <rect class="as-sofa-seat" x="56" y="58" width="72" height="14" rx="4"/>
-      <rect class="as-sofa-arm" x="52" y="52" width="11" height="22" rx="4.5"/><rect class="as-sofa-arm" x="121" y="52" width="11" height="22" rx="4.5"/>
-      <rect class="as-cushion" x="66" y="51" width="16" height="10" rx="4" transform="rotate(-8 74 56)"/>
-      <path class="as-leg" d="M57 74v6M127 74v6"/>
-    </g>
-    <g class="as-sideboard">
-      <rect class="as-board" x="146" y="62" width="48" height="16" rx="1.6"/><rect class="as-top" x="144.5" y="60.4" width="51" height="2.6" rx="1"/>
-      <path class="as-door" d="M170 64.5v11"/><circle class="as-knob" cx="167" cy="70" r=".8"/><circle class="as-knob" cx="173" cy="70" r=".8"/>
-      <path class="as-leg" d="M149 78v2M191 78v2"/>
-    </g>
-    <circle class="as-glow" cx="170" cy="36" r="17" fill="url(#as-glow-${uid})"/>
-    ${sound}
-    <g class="as-speaker">
-      <rect class="as-body" x="161" y="35" width="18" height="25.4" rx="7"/>
-      <path class="as-mesh" d="M163.4 44H176.6M163 48.5H177M163.4 53H176.6"/>
-      <ellipse class="as-cap" cx="170" cy="35.6" rx="9" ry="2.8"/>
-      <ellipse class="as-ring" cx="170" cy="35.6" rx="6.4" ry="1.8"/>
-    </g>
-    ${bubble ? `<g transform="translate(-24 0)"><g class="as-bubble"><rect x="118" y="6" width="38" height="22" rx="11"/><path d="M147 27l6 6 .4-7.4z"/>${bubble}</g></g>` : ""}
-  </svg>`;
-};
-
 // The scene's colors and animations, day and night (only in the card's styles when the illustration is shown).
 export const SCENE_STYLE = `
-  .banner { position: relative; overflow: hidden; height: var(--as-banner-h, 90px); color: #2b2a33; background: #f4ede3;
+  .banner { position: relative; overflow: hidden; height: var(--as-banner-h, 90px); color: #2b2a33;
+            background: linear-gradient(#fff, #fff) 0 calc(100% - var(--as-ground-h)) / 100% 6px no-repeat, repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 8px, transparent 8px 16px), linear-gradient(180deg, #f3eefc, #dfd3f4);
             --as-ground-h: 10px; --as-scene-w: calc((var(--as-banner-h, 90px) - var(--as-ground-h)) * 2.5); }
-  .banner.night { color: #fff; background: #2a2f3d; }
-  .as-scene { position: absolute; right: 0; bottom: var(--as-ground-h); height: calc(100% - var(--as-ground-h)); width: min(var(--as-scene-w), 62%, 100cqw - 250px); overflow: hidden; }
+  .banner.night { color: #fff; background: linear-gradient(#3f4060, #3f4060) 0 calc(100% - var(--as-ground-h)) / 100% 6px no-repeat, repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 8px, transparent 8px 16px), linear-gradient(180deg, #2b2342, #3a3057); }
+  .as-scene { position: absolute; right: 0; bottom: var(--as-ground-h); height: calc(100% - var(--as-ground-h)); width: calc((var(--as-banner-h, 90px) - var(--as-ground-h)) * 2.875); overflow: hidden;
+              -webkit-mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px)); mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px)); }
+  /* A narrow card: the picture slides out, its speaker stays beside the text. */
+  @container (max-width: 380px) { .as-scene, .banner.has-btns .as-scene { right: -44px; } }
   .as-ground { position: absolute; left: 0; right: 0; bottom: 0; height: var(--as-ground-h);
                background: repeating-linear-gradient(90deg, #c99a6b 0 38px, #b98a5c 38px 40px); box-shadow: inset 0 2px 0 #a97c50; }
   .night .as-ground { background: repeating-linear-gradient(90deg, #4a3a2c 0 38px, #3e3024 38px 40px); box-shadow: inset 0 2px 0 #5a4634; }
-  .as-pane { fill: #bfe0f7; } .night .as-pane { fill: #1b2f52; }
-  .as-frame { fill: none; stroke: #fff; stroke-width: 1.6; } .night .as-frame { stroke: #4a5568; }
-  .as-sill { fill: #e4d9c8; } .night .as-sill { fill: #3f4757; }
-  .as-cloud { fill: #fff; opacity: .95; animation: as-drift 6s ease-in-out infinite alternate; }
-  .as-moon, .as-star { fill: #f4f1dc; display: none; }
-  .night .as-moon, .night .as-star { display: inline; } .night .as-cloud { display: none; }
-  .as-sofa-back, .as-sofa-arm { fill: #8f88db; } .as-sofa-seat { fill: #9d97e0; } .as-cushion { fill: #f2c46d; }
-  .night .as-sofa-back, .night .as-sofa-arm { fill: #433d68; } .night .as-sofa-seat { fill: #4a4470; } .night .as-cushion { fill: #8a6f3e; }
-  .as-leg { stroke: #6e5a45; stroke-width: 1.6; stroke-linecap: round; } .night .as-leg { stroke: #2a2420; }
-  .as-board { fill: #c9b79c; } .as-top { fill: #b49f80; } .as-door { stroke: #b19c7d; stroke-width: .7; } .as-knob { fill: #8a7658; }
-  .night .as-board { fill: #3c4558; } .night .as-top { fill: #4a5468; } .night .as-door { stroke: #2f3746; } .night .as-knob { fill: #6c7890; }
   /* The speaker: a dark fabric cylinder by day, a lighter one at night so that it stays visible on the dark room. */
-  .as-body { fill: #2f3540; } .as-cap { fill: #444c5a; } .as-mesh { stroke: #404754; stroke-width: .6; stroke-linecap: round; }
-  .night .as-body { fill: #5a6476; } .night .as-cap { fill: #707b8f; } .night .as-mesh { stroke: #6b7588; }
+  .as-body { fill: #343050; } .as-cap { fill: #5f5884; } .as-mesh { stroke: #5f5884; stroke-width: 1; stroke-linecap: round; stroke-dasharray: 1.5 2; }
+  .night .as-body { fill: #57517a; } .night .as-cap { fill: #7a73a3; } .night .as-mesh { stroke: #7a73a3; }
   .as-scene { --as-ring: var(--c, var(--ac-accent)); }
-  .as-ring { fill: none; stroke: var(--as-ring); stroke-width: 1.4; }
+  .as-ring { fill: none; stroke: var(--as-ring); stroke-width: 1.8; }
   .as-glow { opacity: .6; transform-box: fill-box; transform-origin: center; }
   .idle .as-glow { animation: as-breathe 3.2s ease-in-out infinite; }
   .off .as-glow { display: none; } .off .as-ring { stroke: #8b93a1; opacity: .7; } .off .as-speaker { opacity: .75; }
   .listening .as-glow, .speaking .as-glow { opacity: .9; animation: as-breathe 1.2s ease-in-out infinite; }
   .thinking .as-ring { stroke-dasharray: 6 4; animation: as-spin 1s linear infinite; }
-  .as-wave { fill: none; stroke: var(--as-ring); stroke-width: 1.5; stroke-linecap: round; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .as-wave { fill: none; stroke: var(--as-ring); stroke-width: 2; stroke-linecap: round; opacity: 0; transform-box: fill-box; transform-origin: center; }
   .as-out .as-wave.l { animation: as-out-l 1.5s ease-out infinite; } .as-out .as-wave.r { animation: as-out-r 1.5s ease-out infinite; }
   .as-in .as-wave { animation: as-in 1.5s ease-in infinite; }
   .as-wave.w1 { animation-delay: -.5s !important; } .as-wave.w2 { animation-delay: -1s !important; }
-  .as-bubble > rect, .as-bubble > path { fill: #ece9ff; } .night .as-bubble > rect, .night .as-bubble > path { fill: #3a3f60; }
   .as-bubble { animation: as-pop .35s ease-out both; transform-box: fill-box; transform-origin: 80% 100%; }
+  .as-bubble.r { transform-origin: 10% 100%; } .as-trail circle, .as-bang > circle { fill: var(--as-ring); }
   .as-dots circle { fill: #7f77dd; animation: as-bounce 1.2s ease-in-out infinite; transform-box: fill-box; }
   .night .as-dots circle { fill: #a9a3ff; }
   .as-dots .d2 { animation-delay: .15s; } .as-dots .d3 { animation-delay: .3s; }
   .as-bars rect { fill: var(--as-ring); transform-box: fill-box; transform-origin: center; animation: as-bar .9s ease-in-out infinite; }
   .as-bars .b1 { animation-delay: -.3s; } .as-bars .b2 { animation-delay: -.6s; } .as-bars .b3 { animation-delay: -.15s; } .as-bars .b4 { animation-delay: -.45s; }
-  .as-lines rect { fill: var(--as-ring); opacity: .85; transform-box: fill-box; transform-origin: left center; animation: as-type 2.4s ease-out infinite; }
+  .as-lines rect { fill: #fff; opacity: .92; transform-box: fill-box; transform-origin: left center; animation: as-type 2.4s ease-out infinite; }
   .as-lines .l2 { animation-delay: .4s; }
-  .as-bang * { fill: var(--as-ring); }
   .error .as-speaker { animation: as-shake 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
-  @keyframes as-drift { to { transform: translateX(3px); } }
   @keyframes as-breathe { 0%, 100% { transform: scale(.85); opacity: .45; } 50% { transform: scale(1.1); opacity: .95; } }
   @keyframes as-spin { to { stroke-dashoffset: -20; } }
   @keyframes as-out-l { 0% { opacity: 0; transform: translateX(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateX(-4px); } }

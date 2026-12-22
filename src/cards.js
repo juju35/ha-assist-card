@@ -3,7 +3,8 @@
 // ---------------------------------------------------------------------------
 import { DEFAULTS, ICONS, LISTEN_MAX_MS, RUN_TIMEOUT_MS } from "./icons.js";
 import { MAX_MESSAGES, errText, esc, md, morph, sameDeps, speechOf, svgIcon, t, textWidth } from "./helpers.js";
-import { BROKEN_LOGOS, SCENE_STATES, SCENE_STYLE, VoiceRecorder, agentName, agentPlatform, areaName, assistScene, brandIcon, isBuiltin, isNight, isPreferred, loadPipelines, pickPipeline, suggestionsOf, voiceSupported } from "./assist-pipelines-conversation.js";
+import { BROKEN_LOGOS, SCENE_STATES, SCENE_STYLE, VoiceRecorder, agentName, agentPlatform, areaName, brandIcon, isBuiltin, isNight, isPreferred, loadPipelines, pickPipeline, suggestionsOf, voiceSupported } from "./assist-pipelines-conversation.js";
+import { assistScene, fitScene } from "./scene.js";
 import { BANNER_STYLE, BASE_STYLE, FULL_STYLE, MINI_STYLE, watchOutside } from "./styles.js";
 
 // Numbers the cards of a page: the ids of each card's illustration stay apart.
@@ -234,6 +235,7 @@ export class AssistCard extends HTMLElement {
         else s.removeAttribute("title");
       }
     }
+    fitScene(this.shadowRoot, ".htext :is(.name, .sub, .pill)", 0.6);
   }
 
 
@@ -311,7 +313,7 @@ export class AssistCard extends HTMLElement {
     if (this._illustrated()) {
       const night = isNight(this._hass, this._config) ? " night" : "";
       const buttons = newChat + this._zoomButton();
-      return `<div class="banner ${cls}${night}${buttons ? " has-btns" : ""}${newChat && this._zoomButton() ? " btns-2" : ""}">${assistScene(this._uid, SCENE_STATES[key] || "idle")}
+      return `<div class="banner ${cls}${night}${buttons ? " has-btns" : ""}${newChat && this._zoomButton() ? " btns-2" : ""}">${assistScene(this._uid, SCENE_STATES[key] || "idle", !!night)}
         <div class="htext">${this._badge(cls)}<div class="titles"><div class="tline">${name}${pill}</div>${sub ? `<div class="sub">${sub}</div>` : ""}</div></div>
         ${buttons ? `<div class="hbtns">${buttons}</div>` : ""}
       </div>`;
