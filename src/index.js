@@ -6,6 +6,7 @@ import "./core.js";
 import "./icons.js";
 import "./helpers.js";
 import "./assist-pipelines-conversation.js";
+import "./scene.js";
 import "./styles.js";
 import "./cards.js";
 import "./visual-editors.js";
