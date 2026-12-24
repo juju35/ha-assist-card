@@ -380,16 +380,15 @@ test("illustrated header: the room at the right, the microphone in the status co
   const card = await newCard();
   const h = html(card);
   assert.match(h, /<div class="banner accent">/);
-  assert.match(h, /<div class="as-ground"/);
-  assert.match(h, /<svg class="as-scene idle"/);
+  assert.match(h, /<svg class="walls"/);
+  assert.match(h, /<div class="scene idle"/);
   assert.match(h, new RegExp(`<span class="badge accent clickable"[^>]*><svg class="icon type"[^>]*><path d="${ac.ICONS.mic}"/></svg><span class="blogo"><img data-platform="google_generative_ai_conversation"`));
   // The logo moved to the icon: the subtitle keeps the names.
   assert.match(h, /<div class="sub">Google AI · Google AI Conversation<\/div>/);
   assert.match(h, /pill accent/);
-  // Ids of one card's picture apart from another card's.
-  const other = await newCard();
-  assert.notEqual(card._uid, other._uid);
-  assert.match(html(other), new RegExp(`id="as-glow-${other._uid}"`));
+  // Drawn once: another card in the same state shows the very same picture.
+  const picture = (x) => x.match(/<div class="scene [\s\S]*?<\/svg>/)[0];
+  assert.equal(picture(html(await newCard())), picture(h));
 });
 
 test("illustrated header: the scene follows the status", async () => {
@@ -397,18 +396,18 @@ test("illustrated header: the scene follows the status", async () => {
   card._voice = "listening";
   card._update();
   assert.match(html(card), /<div class="banner crit[ "]/);
-  assert.match(html(card), /as-scene listening[\s\S]*class="as-in"[\s\S]*class="as-bars"/);
+  assert.match(html(card), /scene listening[\s\S]*class="as-in"[\s\S]*class="as-bars"/);
   card._voice = "transcribing";
   card._update();
-  assert.match(html(card), /as-scene thinking[\s\S]*class="as-dots"/);
+  assert.match(html(card), /scene thinking[\s\S]*class="as-dots"/);
   card._voice = null;
   card._speaking = true;
   card._update();
-  assert.match(html(card), /<div class="banner ok[ "][^>]*>[\s\S]*as-scene speaking[\s\S]*class="as-out"/);
+  assert.match(html(card), /<div class="banner ok[ "][^>]*>[\s\S]*scene speaking[\s\S]*class="as-out"/);
   card._speaking = false;
   card._messages.push({ role: "error", text: "x" });
   card._update();
-  assert.match(html(card), /<div class="banner warn[ "][^>]*>[\s\S]*as-scene error[\s\S]*class="as-bang"/);
+  assert.match(html(card), /<div class="banner warn[ "][^>]*>[\s\S]*scene error[\s\S]*<circle cx="373" cy="31" r="11.5"/);
   assert.equal(ac.SCENE_STATES.unavailable, "off");
 });
 

@@ -165,53 +165,42 @@ export const isNight = (hass, config) => {
 
 // The scene's colors and animations, day and night (only in the card's styles when the illustration is shown).
 export const SCENE_STYLE = `
-  .banner { position: relative; overflow: hidden; height: var(--as-banner-h, 90px); color: #2b2a33;
-            background: linear-gradient(#fff, #fff) 0 calc(100% - var(--as-ground-h)) / 100% 6px no-repeat, repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 8px, transparent 8px 16px), linear-gradient(180deg, #f3eefc, #dfd3f4);
-            --as-ground-h: 10px; --as-scene-w: calc((var(--as-banner-h, 90px) - var(--as-ground-h)) * 2.5); }
-  .banner.night { color: #fff; background: linear-gradient(#3f4060, #3f4060) 0 calc(100% - var(--as-ground-h)) / 100% 6px no-repeat, repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 8px, transparent 8px 16px), linear-gradient(180deg, #2b2342, #3a3057); }
-  .as-scene { position: absolute; right: 0; bottom: var(--as-ground-h); height: calc(100% - var(--as-ground-h)); width: calc((var(--as-banner-h, 90px) - var(--as-ground-h)) * 2.875); overflow: hidden;
-              -webkit-mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px)); mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px)); }
-  /* A narrow card: the picture slides out, its speaker stays beside the text. */
-  @container (max-width: 380px) { .as-scene, .banner.has-btns .as-scene { right: -44px; } }
-  .as-ground { position: absolute; left: 0; right: 0; bottom: 0; height: var(--as-ground-h);
-               background: repeating-linear-gradient(90deg, #c99a6b 0 38px, #b98a5c 38px 40px); box-shadow: inset 0 2px 0 #a97c50; }
-  .night .as-ground { background: repeating-linear-gradient(90deg, #4a3a2c 0 38px, #3e3024 38px 40px); box-shadow: inset 0 2px 0 #5a4634; }
-  /* The speaker: a dark fabric cylinder by day, a lighter one at night so that it stays visible on the dark room. */
-  .as-body { fill: #343050; } .as-cap { fill: #5f5884; } .as-mesh { stroke: #5f5884; stroke-width: 1; stroke-linecap: round; stroke-dasharray: 1.5 2; }
-  .night .as-body { fill: #57517a; } .night .as-cap { fill: #7a73a3; } .night .as-mesh { stroke: #7a73a3; }
-  .as-scene { --as-ring: var(--c, var(--ac-accent)); }
-  .as-ring { fill: none; stroke: var(--as-ring); stroke-width: 1.8; }
-  .as-glow { opacity: .6; transform-box: fill-box; transform-origin: center; }
-  .idle .as-glow { animation: as-breathe 3.2s ease-in-out infinite; }
-  .off .as-glow { display: none; } .off .as-ring { stroke: #8b93a1; opacity: .7; } .off .as-speaker { opacity: .75; }
+  .banner { position: relative; overflow: hidden; height: 90px; color: #2b2a33; background: #ece6fb; }
+  .banner.night { color: #fff; background: #262040; }
+  .scene { --as-ring: var(--c, var(--ac-accent)); }
+  .accent .scene { --as-ring: var(--ac-accent); }
+  .as-ring { fill: none; stroke: var(--as-ring); stroke-width: 2.4; }
+  :is(.listening, .thinking, .speaking, .error) .as-ring { stroke: color-mix(in srgb, var(--as-ring) 72%, #fff); stroke-width: 4; }
+  .as-glow { opacity: .35; transform-box: fill-box; transform-origin: center; }
+  .idle .as-glow { animation: as-glow 3.2s ease-in-out infinite; }
+  .off .as-glow { display: none; } .off .as-ring { stroke: #8b93a1; opacity: .7; } .off .as-speaker { opacity: .6; }
+  :is(.thinking, .error) .as-glow { opacity: .9; }
   .listening .as-glow, .speaking .as-glow { opacity: .9; animation: as-breathe 1.2s ease-in-out infinite; }
-  .thinking .as-ring { stroke-dasharray: 6 4; animation: as-spin 1s linear infinite; }
-  .as-wave { fill: none; stroke: var(--as-ring); stroke-width: 2; stroke-linecap: round; opacity: 0; transform-box: fill-box; transform-origin: center; }
-  .as-out .as-wave.l { animation: as-out-l 1.5s ease-out infinite; } .as-out .as-wave.r { animation: as-out-r 1.5s ease-out infinite; }
+  .thinking .as-ring { stroke-dasharray: 26 14; animation: as-spin 1s linear infinite; }
+  .as-wave { fill: none; stroke: var(--as-ring); stroke-width: 3; stroke-linecap: round; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .as-out .as-wave { animation: as-out 1.5s ease-out infinite; }
   .as-in .as-wave { animation: as-in 1.5s ease-in infinite; }
-  .as-wave.w1 { animation-delay: -.5s !important; } .as-wave.w2 { animation-delay: -1s !important; }
-  .as-bubble { animation: as-pop .35s ease-out both; transform-box: fill-box; transform-origin: 80% 100%; }
-  .as-bubble.r { transform-origin: 10% 100%; } .as-trail circle, .as-bang > circle { fill: var(--as-ring); }
-  .as-dots circle { fill: #7f77dd; animation: as-bounce 1.2s ease-in-out infinite; transform-box: fill-box; }
-  .night .as-dots circle { fill: #a9a3ff; }
+  .as-out .w1, .as-in .w1 { animation-delay: -1s; } .as-out .w2, .as-in .w0 { animation-delay: -.5s; } .as-in .w2 { animation-delay: -1.5s; }
+  :is(.listening, .thinking, .speaking) .as-bubble { animation: as-pop .35s ease-out both; transform-box: fill-box; transform-origin: 0 100%; }
+  .as-dots circle { fill: var(--as-ring); animation: as-bounce 1.2s ease-in-out infinite; transform-box: fill-box; }
   .as-dots .d2 { animation-delay: .15s; } .as-dots .d3 { animation-delay: .3s; }
   .as-bars rect { fill: var(--as-ring); transform-box: fill-box; transform-origin: center; animation: as-bar .9s ease-in-out infinite; }
   .as-bars .b1 { animation-delay: -.3s; } .as-bars .b2 { animation-delay: -.6s; } .as-bars .b3 { animation-delay: -.15s; } .as-bars .b4 { animation-delay: -.45s; }
-  .as-lines rect { fill: #fff; opacity: .92; transform-box: fill-box; transform-origin: left center; animation: as-type 2.4s ease-out infinite; }
-  .as-lines .l2 { animation-delay: .4s; }
+  .as-lines rect { fill: var(--as-ring); transform-box: fill-box; transform-origin: left center; animation: as-type 2.4s ease-out infinite; }
+  .as-lines .l2 { animation-delay: .4s; } .as-lines .l3 { animation-delay: .8s; }
   .error .as-speaker { animation: as-shake 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+  @keyframes as-glow { 50% { opacity: .6; } }
   @keyframes as-breathe { 0%, 100% { transform: scale(.85); opacity: .45; } 50% { transform: scale(1.1); opacity: .95; } }
-  @keyframes as-spin { to { stroke-dashoffset: -20; } }
-  @keyframes as-out-l { 0% { opacity: 0; transform: translateX(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateX(-4px); } }
-  @keyframes as-out-r { 0% { opacity: 0; transform: translateX(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateX(4px); } }
+  @keyframes as-spin { to { stroke-dashoffset: -80; } }
+  @keyframes as-out { 0% { opacity: 0; transform: translateX(6px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateX(-4px); } }
   @keyframes as-in { 0% { opacity: 0; transform: translateX(-5px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateX(2px); } }
   @keyframes as-pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   @keyframes as-bounce { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-2.5px); opacity: 1; } }
   @keyframes as-bar { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
   @keyframes as-type { 0% { transform: scaleX(0); } 40%, 85% { transform: scaleX(1); } 100% { transform: scaleX(1); opacity: 0; } }
-  @keyframes as-shake { 0%, 80%, 100% { transform: rotate(0); } 84% { transform: rotate(-4deg); } 88% { transform: rotate(4deg); } 92% { transform: rotate(-2deg); } 96% { transform: rotate(2deg); } }
+  @keyframes as-shake { 0%, 80%, 100% { transform: rotate(0); } 84%, 92% { transform: rotate(-2deg); } 88%, 96% { transform: rotate(2deg); } }
   @media (prefers-reduced-motion: reduce) {
-    .as-scene *, .as-scene { animation: none !important; }
+    .scene * { animation: none !important; }
     .as-wave { opacity: .8; } .as-bubble { opacity: 1; }
   }
 `;

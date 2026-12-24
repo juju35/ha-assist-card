@@ -1,6 +1,7 @@
 // ---------------------------------------------------------------------------
 // Styles
 // ---------------------------------------------------------------------------
+import { SCENE_STYLES } from "./scene-banner.js";
 
 export const BASE_STYLE = `
   :host { --ac-accent: #7e57c2; --ac-ok: var(--success-color, #43a047); --ac-warn: var(--warning-color, #ffa600);
@@ -161,8 +162,8 @@ export const MINI_STYLE = `
 
 // The illustrated header's layout: the round icon, the title, the status and the subtitle on the room's wall at the
 // left, the scene at the right (at most 62 % of the card), the buttons on frosted circles at the top right.
-export const BANNER_STYLE = `
-  .htext { position: absolute; z-index: 1; left: 12px; top: 0; bottom: var(--as-ground-h); right: calc(min(var(--as-scene-w), 62%, 100cqw - 250px) + 4px);
+export const BANNER_STYLE = `${SCENE_STYLES}
+  .htext { position: absolute; z-index: 1; left: 12px; top: 0; bottom: 10px; right: calc(var(--as-scene-w) + 4px);
            display: flex; align-items: center; gap: 10px; min-width: 0; }
   .htext .titles { container: as-titles / inline-size; align-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; row-gap: 1px; min-width: 0; flex: 1 1 0; }
   /* The status pill right after the title, centred on it, in the icon's color (placed by _fitPill); below 200 px, its
@@ -192,10 +193,13 @@ export const BANNER_STYLE = `
   .banner.night .hbtn:hover { background: rgba(255,255,255,.22); }
   .banner .hbtn .icon { width: 16px; height: 16px; }
   .banner .hbtn + .hbtn { margin-left: 0; }
-  .banner.has-btns .as-scene { right: 30px; }
-  .banner.has-btns .htext { right: calc(min(var(--as-scene-w), 62%, 100cqw - 250px) + 34px); }
+  /* Two buttons: the picture leaves them its corner. */
+  .banner.btns-2 .scene { right: 22px; }
+  .banner { --as-scene-w: max(min(190px, 45%), min(190px, 100cqw - 262px)); }
+  @container (max-width: 420px) { .banner { --sk: .84; } }
+  @container (max-width: 360px) { .banner { --sk: .7; --as-scene-w: 130px; } }
   /* Narrow card: no room for the scene beside the text, the room's wall and floor alone stay. */
-  @container (max-width: 300px) { .as-scene { display: none; } .htext, .banner.has-btns .htext { right: 40px; } .banner.btns-2 .htext { right: 64px; } }
+  @container (max-width: 300px) { .scene { display: none; } .htext, .banner.has-btns .htext { right: 40px; } .banner.btns-2 .htext { right: 64px; } }
   @container as-card (max-width: 200px) { .banner .pill { padding: 4px; } .banner .pill-text { display: none; } }
 `;
 

@@ -77,7 +77,7 @@ export const load = () => {
   vm.createContext(sandbox);
   return vm.runInContext(
     `${source}
-    ({ STRINGS, ICONS, LANGUAGES, esc, md, MAX_MESSAGES, lang, t, speechOf, pickPipeline, isBuiltin, agentName, agentPlatform, suggestionsOf, toPcm16, cleanConfig, isNight, assistScene, SCENE_STATES,
+    ({ STRINGS, ICONS, LANGUAGES, esc, md, MAX_MESSAGES, lang, t, speechOf, pickPipeline, isBuiltin, agentName, agentPlatform, suggestionsOf, toPcm16, cleanConfig, isNight, speakerScene, scenePalette, WALLS, SCENE_STATES,
        AssistCard: customElements.get("assist-card"), AssistMiniCard: customElements.get("assist-mini-card"),
        AssistCardEditor: customElements.get("assist-card-editor"), AssistMiniCardEditor: customElements.get("assist-mini-card-editor"), window, document, docListeners })`,
     sandbox,
