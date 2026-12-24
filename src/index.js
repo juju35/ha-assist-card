@@ -6,7 +6,6 @@ import "./core.js";
 import "./icons.js";
 import "./helpers.js";
 import "./scene-kit.js";
-import "./scene-furniture.js";
 import "./scene-speaker.js";
 import "./scene-banner.js";
 import "./assist-pipelines-conversation.js";

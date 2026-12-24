@@ -1,7 +1,6 @@
 // ---------------------------------------------------------------------------
 // The picture of the header: the voice assistant's speaker and what it says
 // ---------------------------------------------------------------------------
-import { decorSvg } from "./scene-furniture.js";
 import { dotSvg, glowSvg, mixHex, muted, pathSvg, plantSvg, rectSvg, seq, sheenSvg } from "./scene-kit.js";
 
 // The colour of the light ring, by state; the card's status colour wins (--c).
@@ -34,7 +33,7 @@ export const speakerScene = (k, state) => {
   const bubble = k("#ffffff", "#39415a");
   const waves = state === "listening" ? `<g class="as-in">${soundArcs()}</g>` : state === "speaking" ? `<g class="as-out">${soundArcs()}</g>` : "";
   return (
-    decorSvg(k, "office", -8, undefined, [330, 38, 104, 44]) + shelf + plantSvg(k, 434) + `<g class="as-glow">${glowSvg(296, 14, 120, RING, k(0.6, 0.7), 64)}</g>` +
+    shelf + plantSvg(k, 434) + `<g class="as-glow">${glowSvg(296, 14, 120, RING, k(0.6, 0.7), 64)}</g>` +
       waves + `<g class="as-speaker">${speaker}</g>` +
     `<g class="as-bubble">${pathSvg("M340 42l-11 9l17 -2Z", bubble)}${rectSvg(336, 14, 74, 34, bubble, 11)}${(says[state] || says.idle)(k)}</g>`
   );
