@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.0 - 2026-12-24
+
+### Features
+
+- The header puts the speaker first: drawn large, with its light ring and its speech bubble in the colour of the status, in a
+  quiet office. It was a small one between a guitar and a plant.
+- Unavailable: the light of the speaker is off and its bubble is crossed out.
+
+### Fixes
+
+- The picture fades where the text begins, so that a long title or status stays readable over it.
+
 ## 1.2.0 - 2026-12-22
 
 ### Features

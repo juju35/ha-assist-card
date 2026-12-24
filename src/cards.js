@@ -4,11 +4,12 @@
 import { DEFAULTS, ICONS, LISTEN_MAX_MS, RUN_TIMEOUT_MS } from "./icons.js";
 import { MAX_MESSAGES, errText, esc, md, morph, sameDeps, speechOf, svgIcon, t, textWidth } from "./helpers.js";
 import { BROKEN_LOGOS, SCENE_STATES, SCENE_STYLE, VoiceRecorder, agentName, agentPlatform, areaName, brandIcon, isBuiltin, isNight, isPreferred, loadPipelines, pickPipeline, suggestionsOf, voiceSupported } from "./assist-pipelines-conversation.js";
-import { assistScene, fitScene } from "./scene.js";
+import { bannerScene, fitScene } from "./scene-banner.js";
+import { speakerScene } from "./scene-speaker.js";
 import { BANNER_STYLE, BASE_STYLE, FULL_STYLE, MINI_STYLE, watchOutside } from "./styles.js";
 
 // Numbers the cards of a page: the ids of each card's illustration stay apart.
-export let cardUid = 0;
+export const cardUid = 0;
 
 export class AssistCard extends HTMLElement {
   constructor() {
@@ -22,7 +23,6 @@ export class AssistCard extends HTMLElement {
     this._speaking = false;
     this._run = 0;
     this._stick = true;
-    this._uid = ++cardUid;
     const root = this.shadowRoot;
     root.addEventListener("click", (ev) => this._onClick(ev));
     root.addEventListener("keydown", (ev) => this._onKey(ev));
@@ -221,7 +221,7 @@ export class AssistCard extends HTMLElement {
               top = Math.max(top, p.getBoundingClientRect().top);
               bottom = Math.min(bottom, p.getBoundingClientRect().bottom);
             }
-            return bottom - top > 0.5 && (top < b.top - 0.5 || bottom > b.bottom - (parseFloat(getComputedStyle(banner).getPropertyValue("--as-ground-h")) || 10) + 0.5);
+            return bottom - top > 0.5 && (top < b.top - 0.5 || bottom > b.bottom - 10 + 0.5);
           });
           if (out) t.classList.add("dot-only");
         }
@@ -313,7 +313,9 @@ export class AssistCard extends HTMLElement {
     if (this._illustrated()) {
       const night = isNight(this._hass, this._config) ? " night" : "";
       const buttons = newChat + this._zoomButton();
-      return `<div class="banner ${cls}${night}${buttons ? " has-btns" : ""}${newChat && this._zoomButton() ? " btns-2" : ""}">${assistScene(this._uid, SCENE_STATES[key] || "idle", !!night)}
+      const state = SCENE_STATES[key] || "idle";
+      const scene = bannerScene({ night: !!night, state, draw: (k) => speakerScene(k, state), cls: state });
+      return `<div class="banner ${cls}${night}${buttons ? " has-btns" : ""}${newChat && this._zoomButton() ? " btns-2" : ""}">${scene}
         <div class="htext">${this._badge(cls)}<div class="titles"><div class="tline">${name}${pill}</div>${sub ? `<div class="sub">${sub}</div>` : ""}</div></div>
         ${buttons ? `<div class="hbtns">${buttons}</div>` : ""}
       </div>`;
