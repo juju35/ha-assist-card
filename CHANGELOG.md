@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 - 2026-12-24
+
+### Features
+
+- The header has a plain wall behind the speaker, instead of an office: nothing competes with what it says.
+
 ## 1.3.0 - 2026-12-24
 
 ### Features

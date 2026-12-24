@@ -165,8 +165,8 @@ export const isNight = (hass, config) => {
 
 // The scene's colors and animations, day and night (only in the card's styles when the illustration is shown).
 export const SCENE_STYLE = `
-  .banner { position: relative; overflow: hidden; height: 90px; color: #2b2a33; background: #ece6fb; }
-  .banner.night { color: #fff; background: #262040; }
+  .banner { position: relative; overflow: hidden; height: 90px; color: #2b2a33; background: #f6ecdf; }
+  .banner.night { color: #fff; background: #2a2521; }
   .scene { --as-ring: var(--c, var(--ac-accent)); }
   .accent .scene { --as-ring: var(--ac-accent); }
   .as-ring { fill: none; stroke: var(--as-ring); stroke-width: 2.4; }
