@@ -164,6 +164,7 @@ zoom: true
 | `show_title` | both | `true` | Show the title in the header |
 | `show_subtitle` | both | `true` | Show the pipeline and agent names under the title (full card) |
 | `illustration` | both | `true` | Animated illustrated header (a large smart speaker showing the state). `false` shows the classic header |
+| `animations` | both | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
 | `area` | both | — | Area id: default suggestions about it, and the area given as context to AI agents |
 | `area_context` | both | `true` | Prefix typed and spoken requests with the area for AI agents ("In the Kitchen: …"). The built-in agent never gets it, as it matches set sentences |

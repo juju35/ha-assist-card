@@ -364,7 +364,7 @@ test("editors: pipeline, agent and area pickers; options at their default are no
   const ed = new ac.AssistCardEditor();
   ed._config = {};
   const names = ed._schema().flatMap((s) => (s.schema ? s.schema.map((x) => x.name) : [s.name]));
-  assert.deepEqual(plain(names), ["pipeline", "agent_id", "title", "area", "illustration", "show_title", "show_subtitle", "show_suggestions", "area_context", "voice", "speak", "illustration_theme", "height", "language"]);
+  assert.deepEqual(plain(names), ["pipeline", "agent_id", "title", "area", "illustration", "animations", "show_title", "show_subtitle", "show_suggestions", "area_context", "voice", "speak", "illustration_theme", "height", "language"]);
   assert.ok(ed._schema()[0].selector.assist_pipeline);
   assert.ok(ed._schema()[1].selector.conversation_agent);
   const defaults = { ...Object.fromEntries(ac.AssistCardEditor.toggles), pipeline: "preferred", height: 360, illustration_theme: "auto" };

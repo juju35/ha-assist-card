@@ -46,6 +46,7 @@ export default {
   height: "A beszélgetés magassága",
   language: "Nyelv",
   lang_auto: "Automatikus",
+  animations: "Animációk",
   illustration: "Animált illusztráció",
   illustration_theme: "Az illusztráció témája",
   theme_auto: "Automatikus (a témát követi)",
