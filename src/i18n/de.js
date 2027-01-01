@@ -46,6 +46,7 @@ export default {
   height: "Höhe des Gesprächs",
   language: "Sprache",
   lang_auto: "Automatisch",
+  animations: "Animationen",
   illustration: "Animierte Illustration",
   illustration_theme: "Thema der Illustration",
   theme_auto: "Automatisch (folgt dem Design)",

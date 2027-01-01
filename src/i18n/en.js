@@ -46,6 +46,7 @@ export default {
   height: "Chat height",
   language: "Language",
   lang_auto: "Automatic",
+  animations: "Animations",
   illustration: "Animated illustration",
   illustration_theme: "Illustration theme",
   theme_auto: "Automatic (follows the theme)",
