@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.1 - 2027-01-02
+
+### Fixes
+- The icon of the header is now the one of the project: the chatbot, instead of a microphone that looked like the button to talk.
+
 ## 1.5.0 - 2027-01-01
 
 ### Features
