@@ -382,7 +382,7 @@ test("illustrated header: the room at the right, the microphone in the status co
   assert.match(h, /<div class="banner accent">/);
   assert.match(h, /<svg class="walls"/);
   assert.match(h, /<div class="scene idle"/);
-  assert.match(h, new RegExp(`<span class="badge accent clickable"[^>]*><svg class="icon type"[^>]*><path d="${ac.ICONS.mic}"/></svg><span class="blogo"><img data-platform="google_generative_ai_conversation"`));
+  assert.match(h, new RegExp(`<span class="badge accent clickable"[^>]*><svg class="icon type"[^>]*><path d="${ac.ICONS.bot}"/></svg><span class="blogo"><img data-platform="google_generative_ai_conversation"`));
   // The logo moved to the icon: the subtitle keeps the names.
   assert.match(h, /<div class="sub">Google AI · Google AI Conversation<\/div>/);
   assert.match(h, /pill accent/);

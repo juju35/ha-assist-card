@@ -297,8 +297,8 @@ export class AssistCard extends HTMLElement {
     return this._config?.illustration !== false;
   }
 
-  // The round icon, in the color of the status: the chatbot in the classic header, the microphone in the illustrated
-  // one, with the agent's integration logo on it.
+  // The round icon, in the color of the status: the chatbot, with the agent's integration logo on it in the illustrated
+  // header.
   _badge(cls) {
     const agent = this._agentId();
     const entity = agent && this._hass.states?.[agent] ? agent : "";
@@ -309,7 +309,7 @@ export class AssistCard extends HTMLElement {
       platform && !BROKEN_LOGOS.has(platform)
         ? `<span class="blogo"><img data-platform="${esc(platform)}" src="${esc(brandIcon(platform, false))}" alt=""></span>`
         : "";
-    return `<span class="badge ${cls}${attrs}>${svgIcon(ICONS.mic, "type")}${logo}</span>`;
+    return `<span class="badge ${cls}${attrs}>${svgIcon(ICONS.bot, "type")}${logo}</span>`;
   }
 
   _header(sub, compact = false) {
